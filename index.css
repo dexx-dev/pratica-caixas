@@ -1,0 +1,216 @@
+
+*, *::before, *::after { box-sizing: border-box; }   /* etapa 1 */
+
+html { font-size: 100%; }                             /* etapa 3 */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2430;
+  background: #f4f5f8;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { line-height: 1.25; }
+
+a { color: #1a4fb4; }
+
+:focus-visible {
+  outline: 3px solid #d9480f;
+  outline-offset: 2px;
+}
+
+/* ===== 1. Modelo de caixas ===== */
+.amostra-box {
+  width: 240px;
+  padding: 20px;
+  border: 4px solid #3b5bdb;
+  margin: 12px;
+  background: #e7ecff;
+}
+.caixa-conteudo { box-sizing: content-box; }
+.caixa-borda   { box-sizing: border-box; }
+
+/* ===== 2. Largura, cartões e margens ===== */
+.pagina {
+  width: calc(100% - 2rem);
+  max-width: 64rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.atividade {
+  position: relative;                /* etapa 7 */
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  padding-top: 4rem;                 /* etapa 7: espaço do selo */
+  border: 2px solid #c5cad6;
+  border-radius: 8px;
+  min-height: 10rem;
+  background: #fff;
+}
+.margem-a { margin: 0 0 24px; background: #fff3bf; }
+.margem-b { margin: 40px 0 0; background: #d3f9d8; }
+.area-teste { overflow: auto; }
+.colapso {
+  display: flow-root;
+  outline: 1px dashed #868e96;
+}
+
+/* ===== 3. em e rem ===== */
+.unidade-em,
+.unidade-rem {
+  font-size: 20px;
+  background: #f3e8ff;
+  border: 1px solid #9c6ade;
+}
+.unidade-em  { padding: 1em; }
+.unidade-rem { padding: 1rem; }
+
+/* ===== 4. Dimensões percentuais ===== */
+.medida-pai {
+  width: 240px;
+  max-width: 100%;
+  height: 160px;
+  background: #dee2e6;
+}
+.medida-filho {
+  width: 50%;
+  height: 50%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #74c0fc;
+}
+
+/* ===== 5. Conteúdo excedente ===== */
+.avisos {
+  width: 90%;
+  max-width: 28rem;
+  min-height: 6rem;
+  max-height: 9rem;
+  overflow: auto;
+  border: 1px solid #adb5bd;
+  padding: 0 1rem;
+  background: #f8f9fa;
+}
+
+/* ===== 6. Fluxo normal e posicionamento relativo ===== */
+.palco-fluxo {
+  position: relative;
+  min-height: 230px;
+  overflow: visible;
+  border: 2px dashed #868e96;
+  background: #f8f9fa;
+}
+.fluxo-b {
+  position: relative;
+  top: 12px;
+  left: 16px;
+  background: #ffe3e3;
+}
+
+/* ===== 7. Selos dos cartões ===== */
+.selo {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  margin: 0;
+  padding: .125rem .75rem;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 700;
+  color: #fff;
+  background: #3b5bdb;
+}
+
+/* ===== 8. Indicador fixo (documento embutido) ===== */
+.documento-fixo {
+  padding: 1rem 8rem 4rem 1rem;      /* faixa à direita e espaço inferior */
+  background: #fff;
+}
+.documento-fixo .indicador-fixo {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  max-width: 6rem;
+  margin: 0;
+  padding: .25rem .5rem;
+  border-radius: 6px;
+  font-size: .875rem;
+  text-align: center;
+  color: #fff;
+  background: #2b8a3e;
+}
+iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 14rem;
+  border: 2px solid #adb5bd;
+}
+
+/* ===== 9. Título aderente ===== */
+.programacao-rolavel {
+  max-height: 14rem;
+  overflow: auto;
+  border: 1px solid #adb5bd;
+}
+.titulo-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: .5rem 1rem;
+  background: #fff;                  /* opaco */
+  border-bottom: 2px solid #3b5bdb;
+}
+
+/* ===== 10. float, clear e contenção ===== */
+.mapa-evento {
+  float: left;
+  width: 112px;
+  height: 140px;
+  margin: 0 1rem .5rem 0;
+  background: #c3fae8;
+}
+.noticia {
+  display: flow-root;
+  outline: 1px solid #868e96;
+}
+.encerramento-noticia { clear: both; }
+
+/* ===== 11. Camadas sobrepostas ===== */
+.pilha {
+  position: relative;
+  isolation: isolate;
+  min-height: 15rem;
+  background: #f1f3f5;
+}
+.grupo-a {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  width: 60%;
+  height: 9rem;
+  z-index: 1;
+  background: #ffd8a8;
+}
+.filho-a {
+  position: absolute;
+  top: 3rem;
+  left: 40%;
+  width: 80%;
+  height: 7rem;
+  z-index: 99;
+  background: #ffa94d;
+}
+.grupo-b {
+  position: absolute;
+  top: 5rem;
+  right: .5rem;
+  width: 52%;
+  height: 8rem;
+  z-index: 2;
+  background: #a5d8ff;
+}
